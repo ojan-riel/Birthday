@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Surat Untuk Sayang 💌</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at top left,#ff6ba520,transparent 30%),
+radial-gradient(circle at bottom right,#8b5cf620,transparent 30%),
+linear-gradient(135deg,#070b17,#111827);
+
+color:white;
+
+overflow-x:hidden;
+
+min-height:100vh;
+
+padding-left:env(safe-area-inset-left);
+padding-right:env(safe-area-inset-right);
+
+}
+
+/* STARS */
+
+.stars{
+
+position:fixed;
+inset:0;
+
+z-index:1;
+
+}
+
+.star{
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle infinite;
+
+}
+
+@keyframes twinkle{
+
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+
+}
+
+/* HEARTS */
+
+.float{
+
+position:fixed;
+
+pointer-events:none;
+
+z-index:2;
+
+animation:floatUp linear forwards;
+
+}
+
+@keyframes floatUp{
+
+0%{
+
+transform:
+translateY(100px)
+rotate(0deg);
+
+opacity:0;
+
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+
+transform:
+translateY(-120vh)
+rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+/* CONTENT */
+
+.wrapper{
+
+position:relative;
+
+z-index:10;
+
+width:min(94%,1200px);
+
+margin:auto;
+
+padding:50px 0;
+
+text-align:center;
+
+}
+
+h1{
+
+font-size:
+clamp(
+2.5rem,
+8vw,
+5rem
+);
+
+margin-bottom:20px;
+
+background:
+linear-gradient(
+90deg,
+#ff8fb8,
+#ffffff,
+#c4b5fd
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+/* PHOTO CARDS */
+
+.photo-row{
+
+display:flex;
+
+justify-content:center;
+
+gap:25px;
+
+flex-wrap:wrap;
+
+margin-bottom:40px;
+
+}
+
+.photo-card{
+
+width:280px;
+
+background:white;
+
+padding:12px;
+
+border-radius:20px;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,.4);
+
+transform:rotate(-2deg);
+
+}
+
+.photo-card:nth-child(2){
+
+transform:rotate(2deg);
+
+}
+
+.photo-card:nth-child(3){
+
+transform:rotate(-1deg);
+
+}
+
+.photo-card img{
+
+width:100%;
+
+aspect-ratio:4/5;
+
+object-fit:cover;
+
+border-radius:12px;
+
+}
+
+.photo-caption{
+
+color:#333;
+
+font-weight:600;
+
+margin-top:10px;
+
+}
+
+/* LETTER */
+
+.letter{
+
+max-width:900px;
+
+margin:auto;
+
+padding:35px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+border-radius:30px;
+
+line-height:2;
+
+font-size:1.1rem;
+
+text-align:left;
+
+}
+
+.typing{
+
+min-height:300px;
+
+}
+
+/* BUTTON */
+
+.btn{
+
+display:inline-flex;
+
+justify-content:center;
+align-items:center;
+
+padding:16px 34px;
+
+min-height:56px;
+
+margin-top:35px;
+
+border-radius:999px;
+
+background:
+linear-gradient(
+135deg,
+#ff4d8d,
+#8b5cf6
+);
+
+text-decoration:none;
+
+color:white;
+
+font-weight:600;
+
+animation:glow 2s infinite;
+
+}
+
+@keyframes glow{
+
+0%{
+box-shadow:0 0 10px rgba(255,77,141,.4);
+}
+
+50%{
+box-shadow:0 0 35px rgba(255,77,141,.9);
+}
+
+100%{
+box-shadow:0 0 10px rgba(255,77,141,.4);
+}
+
+}
+
+@media(max-width:768px){
+
+.letter{
+
+font-size:1rem;
+
+padding:25px;
+
+}
+
+.photo-card{
+
+width:85%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="wrapper">
+
+<h1>
+Untuk Sayang 💌
+</h1>
+
+<div class="photo-row">
+
+<div class="photo-card">
+
+<img src="assets/photos/letter1.jpg">
+
+<div class="photo-caption">
+❤️ Kita
+</div>
+
+</div>
+
+<div class="photo-card">
+
+<img src="assets/photos/letter2.jpg">
+
+<div class="photo-caption">
+✨ Cerita
+</div>
+
+</div>
+
+<div class="photo-card">
+
+<img src="assets/photos/letter3.jpg">
+
+<div class="photo-caption">
+🌹 Bersama
+</div>
+
+</div>
+
+</div>
+
+<div class="letter">
+
+<div
+class="typing"
+id="typing">
+</div>
+
+</div>
+
+<a
+href="surprise.html"
+class="btn">
+
+Buka Kejutan Terakhir 🎉
+
+</a>
+
+</div>
+
+<script>
+
+/* STARS */
+
+const stars=
+document.getElementById("stars");
+
+for(let i=0;i<200;i++){
+
+const star=
+document.createElement("div");
+
+star.classList.add("star");
+
+const size=
+Math.random()*3+1;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+
+star.style.left=
+Math.random()*100+"%";
+
+star.style.top=
+Math.random()*100+"%";
+
+star.style.animationDuration=
+(Math.random()*4+2)+"s";
+
+stars.appendChild(star);
+
+}
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+
+const heart=
+document.createElement("div");
+
+heart.className="float";
+
+heart.innerHTML="❤️";
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.bottom="-100px";
+
+heart.style.fontSize=
+(Math.random()*12+18)+"px";
+
+heart.style.animationDuration=
+(Math.random()*5+7)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},12000);
+
+}
+
+setInterval(
+createHeart,
+600
+);
+
+/* LETTER */
+
+const text =
+
+`Hai Sayang...
+
+Selamat ulang tahun ya ❤️
+
+Terima kasih sudah hadir dalam hidupku.
+
+Terima kasih atas semua tawa,
+cerita,
+dukungan,
+dan kebahagiaan yang selama ini kamu berikan.
+
+Semoga di umur yang baru ini,
+semua doa baikmu perlahan menjadi kenyataan.
+
+Semoga kamu selalu sehat.
+
+Semoga kamu selalu bahagia.
+
+Dan semoga senyum yang selama ini membuat hariku lebih indah,
+tidak pernah hilang.
+
+Aku mungkin tidak selalu sempurna.
+
+Tapi satu hal yang pasti...
+
+Aku selalu bersyukur karena dipertemukan denganmu.
+
+Happy Birthday Sayang ❤️`;
+
+let i = 0;
+
+function typeLetter(){
+
+if(i < text.length){
+
+document
+.getElementById("typing")
+.innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(
+typeLetter,
+25
+);
+
+}
+
+}
+
+typeLetter();
+
+</script>
+
+</body>
+
+</html>

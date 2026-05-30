@@ -1,0 +1,595 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Sayang ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at top left,#ff6ba520,transparent 30%),
+radial-gradient(circle at bottom right,#8b5cf620,transparent 30%),
+linear-gradient(135deg,#070b17,#111827);
+
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+padding:20px;
+
+}
+
+/* STARS */
+
+.stars{
+position:fixed;
+inset:0;
+z-index:1;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+}
+
+/* FLOAT HEARTS */
+
+.float{
+position:fixed;
+pointer-events:none;
+z-index:2;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(100px);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+/* CONTENT */
+
+.wrapper{
+
+position:relative;
+z-index:10;
+
+min-height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+}
+
+h1{
+
+font-size:
+clamp(
+2.8rem,
+8vw,
+5rem
+);
+
+margin-bottom:40px;
+
+background:
+linear-gradient(
+90deg,
+#ff8fb8,
+#ffffff,
+#c4b5fd
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+/* GIFT */
+
+.gift{
+
+font-size:
+clamp(
+180px,
+28vw,
+320px
+);
+
+cursor:pointer;
+
+animation:bounce 2s infinite;
+
+transition:.4s;
+
+}
+
+.gift:hover{
+
+transform:scale(1.05);
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+/* MESSAGE */
+
+.message{
+
+display:none;
+
+max-width:900px;
+
+line-height:2;
+
+font-size:1.1rem;
+
+margin-top:25px;
+
+padding:30px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+border-radius:25px;
+
+border:1px solid rgba(255,255,255,.15);
+
+}
+
+/* POLAROIDS */
+
+.polaroids{
+
+display:none;
+
+margin-top:45px;
+
+justify-content:center;
+align-items:center;
+
+gap:0;
+
+position:relative;
+
+flex-wrap:nowrap;
+
+}
+
+.polaroid{
+
+width:200px;
+
+background:white;
+
+padding:10px;
+
+border-radius:15px;
+
+box-shadow:
+0 12px 25px rgba(0,0,0,.35);
+
+position:relative;
+
+}
+
+/* LEFT */
+
+.polaroid:nth-child(1){
+
+margin-right:-20px;
+
+z-index:1;
+
+animation:floatLeft 4s ease-in-out infinite;
+
+}
+
+/* CENTER */
+
+.polaroid:nth-child(2){
+
+z-index:3;
+
+animation:floatCenter 4s ease-in-out infinite;
+
+}
+
+/* RIGHT */
+
+.polaroid:nth-child(3){
+
+margin-left:-20px;
+
+z-index:2;
+
+animation:floatRight 4s ease-in-out infinite;
+
+}
+
+.polaroid img{
+
+width:100%;
+
+aspect-ratio:4/5;
+
+object-fit:cover;
+
+border-radius:10px;
+
+}
+
+.caption{
+
+color:#222;
+
+font-weight:600;
+
+margin-top:10px;
+
+}
+
+@keyframes floatLeft{
+
+0%,100%{
+
+transform:
+rotate(-8deg)
+translateY(0);
+
+}
+
+50%{
+
+transform:
+rotate(-8deg)
+translateY(-6px);
+
+}
+
+}
+
+@keyframes floatCenter{
+
+0%,100%{
+
+transform:
+translateY(-15px)
+scale(1.05);
+
+}
+
+50%{
+
+transform:
+translateY(-22px)
+scale(1.05);
+
+}
+
+}
+
+@keyframes floatRight{
+
+0%,100%{
+
+transform:
+rotate(8deg)
+translateY(0);
+
+}
+
+50%{
+
+transform:
+rotate(8deg)
+translateY(-6px);
+
+}
+
+}
+
+.btn{
+
+margin-top:30px;
+
+display:inline-flex;
+
+align-items:center;
+justify-content:center;
+
+padding:16px 34px;
+
+border-radius:999px;
+
+background:
+linear-gradient(
+135deg,
+#ff4d8d,
+#8b5cf6
+);
+
+color:white;
+
+text-decoration:none;
+
+font-weight:600;
+
+border:none;
+
+cursor:pointer;
+
+animation:glow 2s infinite;
+
+}
+
+@keyframes glow{
+
+0%{
+box-shadow:0 0 10px rgba(255,77,141,.4);
+}
+
+50%{
+box-shadow:0 0 35px rgba(255,77,141,.9);
+}
+
+100%{
+box-shadow:0 0 10px rgba(255,77,141,.4);
+}
+
+}
+
+@media(max-width:768px){
+
+.polaroids{
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.polaroid{
+
+width:85%;
+
+max-width:260px;
+
+margin:0 !important;
+
+animation:none !important;
+
+transform:none !important;
+
+}
+
+.message{
+
+font-size:1rem;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="wrapper">
+
+<h1>Happy Birthday Sayang ❤️</h1>
+
+<div class="gift" onclick="openGift()">
+🎁
+</div>
+
+<div class="message" id="message">
+
+<h2>🎉 Selamat Ulang Tahun 🎉</h2>
+
+<br>
+
+Semoga semua impianmu perlahan menjadi kenyataan.
+
+Semoga selalu sehat.
+
+Semoga selalu bahagia.
+
+Dan semoga kita masih bisa membuat banyak kenangan baru bersama ❤️
+
+</div>
+
+<div class="polaroids" id="polaroids">
+
+<div class="polaroid">
+<img src="assets/photos/surprise1.jpg">
+<div class="caption">❤️ My Favorite Person</div>
+</div>
+
+<div class="polaroid">
+<img src="assets/photos/surprise2.jpg">
+<div class="caption">✨ Best Memories</div>
+</div>
+
+<div class="polaroid">
+<img src="assets/photos/surprise3.jpg">
+<div class="caption">🌹 Forever Favorite</div>
+</div>
+
+</div>
+
+<audio id="music">
+<source src="assets/music/love-the-way-you-lie.mp3" type="audio/mpeg">
+</audio>
+
+<button class="btn" onclick="playMusic()">
+🎵 Putar Lagu
+</button>
+
+</div>
+
+<script>
+
+/* STARS */
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<220;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("star");
+
+const size=Math.random()*3+1;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDuration=(Math.random()*4+2)+"s";
+
+stars.appendChild(star);
+
+}
+
+/* HEARTS */
+
+function heart(){
+
+const h=document.createElement("div");
+
+h.className="float";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+h.style.bottom="-50px";
+
+h.style.fontSize=(Math.random()*15+15)+"px";
+
+h.style.animationDuration=(Math.random()*5+7)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},12000);
+
+}
+
+setInterval(heart,600);
+
+/* OPEN GIFT */
+
+function openGift(){
+
+document.querySelector(".gift").innerHTML="🎂";
+
+document.getElementById("message").style.display="block";
+
+document.getElementById("polaroids").style.display="flex";
+
+launchConfetti();
+
+}
+
+/* CONFETTI */
+
+function launchConfetti(){
+
+for(let i=0;i<80;i++){
+
+const c=document.createElement("div");
+
+c.innerHTML="🎉";
+
+c.style.position="fixed";
+
+c.style.left=Math.random()*100+"vw";
+c.style.top=Math.random()*100+"vh";
+
+c.style.fontSize="24px";
+
+c.style.zIndex="999";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},2000);
+
+}
+
+}
+
+/* MUSIC */
+
+function playMusic(){
+
+document.getElementById("music").play();
+
+}
+
+</script>
+
+</body>
+</html>
+```

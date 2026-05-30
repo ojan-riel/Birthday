@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bunga Untuk Sayang 🌹</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+overflow-x:hidden;
+
+background:
+radial-gradient(circle at top left,#ff6ba520,transparent 30%),
+radial-gradient(circle at bottom right,#8b5cf620,transparent 30%),
+linear-gradient(135deg,#070b17,#111827);
+
+min-height:100vh;
+
+color:white;
+
+}
+
+/* STARS */
+
+.stars{
+position:fixed;
+inset:0;
+z-index:1;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+}
+
+/* ROSES */
+
+.rose{
+position:fixed;
+bottom:-100px;
+pointer-events:none;
+z-index:2;
+animation:rise linear forwards;
+}
+
+@keyframes rise{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* CONTENT */
+
+.wrapper{
+
+position:relative;
+z-index:10;
+
+width:min(92%,1000px);
+
+margin:auto;
+
+padding:40px 20px 80px;
+
+display:flex;
+flex-direction:column;
+
+align-items:center;
+
+text-align:center;
+
+}
+
+h1{
+
+font-size:
+clamp(
+2.5rem,
+8vw,
+5rem
+);
+
+margin-bottom:20px;
+
+background:
+linear-gradient(
+90deg,
+#ff8fb8,
+#ffffff,
+#c4b5fd
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+/* FLOWER BOUQUET */
+
+.bouquet{
+
+position:relative;
+
+width:320px;
+height:320px;
+
+margin:20px auto 30px;
+
+}
+
+.photo{
+
+position:absolute;
+
+left:50%;
+top:50%;
+
+transform:
+translate(-50%,-50%);
+
+width:160px;
+height:160px;
+
+border-radius:50%;
+
+overflow:hidden;
+
+border:4px solid rgba(255,255,255,.5);
+
+box-shadow:
+0 0 40px rgba(255,105,180,.5);
+
+z-index:5;
+
+}
+
+.photo img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+.flower{
+
+position:absolute;
+
+font-size:45px;
+
+cursor:pointer;
+
+transition:.3s;
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+.flower:hover{
+
+transform:scale(1.2);
+
+}
+
+@keyframes float{
+
+0%,100%{
+translate:0 0;
+}
+
+50%{
+translate:0 -10px;
+}
+
+}
+
+.f1{top:0;left:50%;}
+.f2{top:18%;left:12%;}
+.f3{top:18%;right:12%;}
+.f4{bottom:18%;left:12%;}
+.f5{bottom:18%;right:12%;}
+.f6{bottom:0;left:50%;}
+
+/* MESSAGE BOX */
+
+.popup{
+
+margin-top:20px;
+
+padding:18px 22px;
+
+border-radius:20px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+max-width:500px;
+
+min-height:70px;
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+font-size:1rem;
+
+}
+
+/* TYPING */
+
+.typing{
+
+margin-top:30px;
+
+font-size:
+clamp(
+1rem,
+3vw,
+1.2rem
+);
+
+line-height:2;
+
+max-width:750px;
+
+min-height:220px;
+
+}
+
+/* BUTTON */
+
+.btn{
+
+margin-top:20px;
+
+display:inline-flex;
+
+align-items:center;
+justify-content:center;
+
+padding:16px 34px;
+
+border-radius:999px;
+
+text-decoration:none;
+
+background:
+linear-gradient(
+135deg,
+#ff4d8d,
+#8b5cf6
+);
+
+color:white;
+
+font-weight:600;
+
+opacity:0;
+
+pointer-events:none;
+
+animation:glow 2s infinite;
+
+}
+
+.btn.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+@keyframes glow{
+
+0%{
+box-shadow:0 0 10px rgba(255,77,141,.4);
+}
+
+50%{
+box-shadow:0 0 35px rgba(255,77,141,.9);
+}
+
+100%{
+box-shadow:0 0 10px rgba(255,77,141,.4);
+}
+
+}
+
+@media(max-width:768px){
+
+.bouquet{
+
+width:260px;
+height:260px;
+
+}
+
+.photo{
+
+width:130px;
+height:130px;
+
+}
+
+.flower{
+
+font-size:38px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="wrapper">
+
+<h1 id="title"></h1>
+
+<div class="bouquet">
+
+<div class="flower f1" onclick="showLove()">🌹</div>
+<div class="flower f2" onclick="showLove()">🌸</div>
+<div class="flower f3" onclick="showLove()">🌷</div>
+<div class="flower f4" onclick="showLove()">🌹</div>
+<div class="flower f5" onclick="showLove()">🌸</div>
+<div class="flower f6" onclick="showLove()">🌷</div>
+
+<div class="photo">
+<img src="assets/photos/flower-photo.jpg">
+</div>
+
+</div>
+
+<div class="popup" id="loveMessage">
+Klik bunga di atas ya 🌹❤️
+</div>
+
+<div class="typing" id="typing"></div>
+
+<a href="memories.html" class="btn" id="nextBtn">
+Lihat Kenangan Kita 📸
+</a>
+
+</div>
+
+<script>
+
+const messages=[
+"Jangan lupa makan ya ❤️",
+"Aku bangga sama kamu ❤️",
+"Kamu cantik hari ini 🌸",
+"Aku beruntung punya kamu ❤️",
+"Semoga harimu selalu menyenangkan ✨",
+"Terima kasih sudah hadir di hidupku ❤️",
+"Peluk virtual dulu 🤗❤️",
+"Kamu favorit aku 🌹"
+];
+
+function showLove(){
+
+document.getElementById("loveMessage").innerHTML=
+messages[Math.floor(Math.random()*messages.length)];
+
+}
+
+/* STARS */
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<220;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("star");
+
+const size=Math.random()*3+1;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDuration=
+(Math.random()*4+2)+"s";
+
+stars.appendChild(star);
+
+}
+
+/* ROSES */
+
+function createRose(){
+
+const rose=document.createElement("div");
+
+rose.className="rose";
+
+rose.innerHTML="🌹";
+
+rose.style.left=Math.random()*100+"vw";
+
+rose.style.fontSize=
+(Math.random()*18+22)+"px";
+
+rose.style.animationDuration=
+(Math.random()*5+7)+"s";
+
+document.body.appendChild(rose);
+
+setTimeout(()=>{
+rose.remove();
+},12000);
+
+}
+
+setInterval(createRose,500);
+
+/* TITLE */
+
+const titleText="You Are The Only Exception🌹";
+
+let titleIndex=0;
+
+function typeTitle(){
+
+if(titleIndex<titleText.length){
+
+document.getElementById("title").innerHTML+=
+titleText.charAt(titleIndex);
+
+titleIndex++;
+
+setTimeout(typeTitle,100);
+
+}
+
+}
+
+typeTitle();
+
+/* MESSAGE */
+
+const text=`Kalau bunga bisa berbicara...
+
+Mereka mungkin akan ikut mengucapkan selamat ulang tahun untukmu.
+
+Karena hari ini adalah hari yang spesial.
+
+Hari dimana seseorang yang sangat berarti hadir ke dunia.
+
+Semoga semua hal baik selalu datang menghampirimu.
+
+Semoga senyummu selalu ada.
+
+Dan semoga setiap langkah yang kamu ambil dipenuhi kebahagiaan ❤️`;
+
+let i=0;
+
+function typeMessage(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=
+text.charAt(i);
+
+i++;
+
+setTimeout(typeMessage,28);
+
+}else{
+
+document.getElementById("nextBtn")
+.classList.add("show");
+
+}
+
+}
+
+setTimeout(typeMessage,1500);
+
+</script>
+
+</body>
+</html>

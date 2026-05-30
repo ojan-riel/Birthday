@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Kenangan Kita ❤️</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at top left,#ff6ba520,transparent 30%),
+radial-gradient(circle at bottom right,#8b5cf620,transparent 30%),
+linear-gradient(135deg,#070b17,#111827);
+
+color:white;
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+padding-left:env(safe-area-inset-left);
+padding-right:env(safe-area-inset-right);
+
+}
+
+/* =====================
+   STARS
+===================== */
+
+.stars{
+
+position:fixed;
+inset:0;
+
+overflow:hidden;
+
+z-index:1;
+
+}
+
+.star{
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle infinite;
+
+}
+
+@keyframes twinkle{
+
+0%{
+opacity:.2;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+opacity:.2;
+}
+
+}
+
+/* =====================
+   FLOWERS
+===================== */
+
+.floating-item{
+
+position:fixed;
+
+pointer-events:none;
+
+z-index:2;
+
+animation:floatUp linear forwards;
+
+}
+
+@keyframes floatUp{
+
+0%{
+
+transform:
+translateY(100px)
+rotate(0deg);
+
+opacity:0;
+
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+
+transform:
+translateY(-120vh)
+rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+/* =====================
+   CONTENT
+===================== */
+
+.wrapper{
+
+position:relative;
+
+z-index:10;
+
+width:min(92%,1000px);
+
+margin:auto;
+
+padding:40px 0;
+
+text-align:center;
+
+}
+
+h1{
+
+font-size:
+clamp(
+2.5rem,
+8vw,
+5rem
+);
+
+margin-bottom:20px;
+
+background:
+linear-gradient(
+90deg,
+#ff8fb8,
+#ffffff,
+#c4b5fd
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.typing{
+
+font-size:
+clamp(
+1rem,
+3vw,
+1.2rem
+);
+
+line-height:2;
+
+max-width:750px;
+
+margin:auto;
+
+min-height:110px;
+
+margin-bottom:35px;
+
+}
+
+/* =====================
+   PHOTO SLIDER
+===================== */
+
+.slider{
+
+width:100%;
+
+max-width:700px;
+
+margin:auto;
+
+}
+
+.slider img{
+
+width:100%;
+
+aspect-ratio:4/5;
+
+object-fit:cover;
+
+border-radius:30px;
+
+box-shadow:
+0 0 40px rgba(255,255,255,.15);
+
+transition:1s;
+
+}
+
+.counter{
+
+margin-top:15px;
+
+opacity:.7;
+
+font-size:.95rem;
+
+}
+
+.caption{
+
+margin-top:20px;
+
+font-size:1.1rem;
+
+line-height:1.8;
+
+min-height:80px;
+
+}
+
+/* =====================
+   BUTTON
+===================== */
+
+.btn{
+
+display:inline-flex;
+
+justify-content:center;
+align-items:center;
+
+padding:16px 34px;
+
+min-height:56px;
+
+margin-top:30px;
+
+border-radius:999px;
+
+background:
+linear-gradient(
+135deg,
+#ff4d8d,
+#8b5cf6
+);
+
+text-decoration:none;
+
+color:white;
+
+font-weight:600;
+
+transition:.3s;
+
+animation:glow 2s infinite;
+
+opacity:0;
+
+pointer-events:none;
+
+}
+
+.btn.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+.btn:hover{
+
+transform:
+translateY(-3px)
+scale(1.03);
+
+}
+
+@keyframes glow{
+
+0%{
+
+box-shadow:
+0 0 10px rgba(255,77,141,.4);
+
+}
+
+50%{
+
+box-shadow:
+0 0 35px rgba(255,77,141,.9);
+
+}
+
+100%{
+
+box-shadow:
+0 0 10px rgba(255,77,141,.4);
+
+}
+
+}
+
+/* =====================
+   MOBILE
+===================== */
+
+@media(max-width:768px){
+
+.caption{
+
+font-size:1rem;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="wrapper">
+
+<h1 id="title"></h1>
+
+<div
+class="typing"
+id="typing">
+</div>
+
+<div class="slider">
+
+<img
+id="photo"
+src="assets/photos/1.jpg">
+
+</div>
+
+<div
+class="counter"
+id="counter">
+
+1 / 4
+
+</div>
+
+<div
+class="caption"
+id="caption">
+
+Awal dari banyak cerita indah ❤️
+
+</div>
+
+<a
+href="reasons.html"
+class="btn"
+id="nextBtn">
+
+Lanjut ❤️
+
+</a>
+
+</div>
+
+<script>
+
+/* =====================
+   STARS
+===================== */
+
+const stars =
+document.getElementById("stars");
+
+const totalStars =
+window.innerWidth < 768
+? 120
+: 220;
+
+for(let i=0;i<totalStars;i++){
+
+const star =
+document.createElement("div");
+
+star.classList.add("star");
+
+const size =
+Math.random()*3+1;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+
+star.style.left=
+Math.random()*100+"%";
+
+star.style.top=
+Math.random()*100+"%";
+
+star.style.animationDuration=
+(Math.random()*4+2)+"s";
+
+stars.appendChild(star);
+
+}
+
+/* =====================
+   FLOWERS + HEARTS
+===================== */
+
+function createFloatingItem(){
+
+const item =
+document.createElement("div");
+
+item.className =
+"floating-item";
+
+const elements = [
+
+"🌹",
+"❤️",
+"🥀"
+
+];
+
+item.innerHTML =
+
+elements[
+Math.floor(
+Math.random()*elements.length
+)
+];
+
+item.style.left =
+Math.random()*100+"vw";
+
+item.style.bottom =
+"-100px";
+
+item.style.fontSize =
+(Math.random()*18+18)+"px";
+
+item.style.animationDuration =
+(Math.random()*6+7)+"s";
+
+document.body.appendChild(
+item
+);
+
+setTimeout(()=>{
+
+item.remove();
+
+},13000);
+
+}
+
+const mobileFloat =
+window.innerWidth < 768;
+
+setInterval(
+createFloatingItem,
+mobileFloat ? 900 : 450
+);
+
+/* =====================
+   TITLE
+===================== */
+
+const titleText =
+"Kenangan Kita ❤️";
+
+let titleIndex = 0;
+
+function typeTitle(){
+
+if(titleIndex < titleText.length){
+
+document
+.getElementById("title")
+.innerHTML +=
+titleText.charAt(titleIndex);
+
+titleIndex++;
+
+setTimeout(
+typeTitle,
+100
+);
+
+}
+
+}
+
+typeTitle();
+
+/* =====================
+   MESSAGE
+===================== */
+
+const intro =
+
+`Di antara banyak hari yang telah berlalu...
+
+Ada beberapa momen yang selalu menyenangkan untuk diingat.
+
+Dan ini hanyalah sebagian kecil dari cerita yang pernah kita lewati bersama ❤️`;
+
+let introIndex = 0;
+
+function typeIntro(){
+
+if(introIndex < intro.length){
+
+document
+.getElementById("typing")
+.innerHTML +=
+intro.charAt(introIndex);
+
+introIndex++;
+
+setTimeout(
+typeIntro,
+28
+);
+
+}
+
+}
+
+setTimeout(
+typeIntro,
+1200
+);
+
+/* =====================
+   PHOTOS
+===================== */
+
+const photos=[
+
+"assets/photos/memories1.jpg",
+"assets/photos/memories2.jpg",
+"assets/photos/memories3.jpg",
+"assets/photos/memories4.jpg"
+
+];
+
+const captions=[
+
+"Awal dari banyak cerita indah ❤️",
+
+"Foto yang selalu membuatku tersenyum 😊",
+
+"Salah satu momen favoritku ✨",
+
+"Dan semoga masih banyak foto berikutnya bersama ❤️"
+
+];
+
+let current = 0;
+
+setInterval(()=>{
+
+current++;
+
+if(current >= photos.length){
+
+current = 0;
+
+}
+
+document
+.getElementById("photo")
+.src =
+photos[current];
+
+document
+.getElementById("caption")
+.innerHTML =
+captions[current];
+
+document
+.getElementById("counter")
+.innerHTML =
+(current+1)+" / "+photos.length;
+
+},3500);
+
+/* =====================
+   BUTTON
+===================== */
+
+setTimeout(()=>{
+
+document
+.getElementById("nextBtn")
+.classList.add("show");
+
+},5000);
+
+</script>
+
+</body>
+
+</html>

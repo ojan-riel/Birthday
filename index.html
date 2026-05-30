@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Sayang ❤️</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+overflow:hidden;
+
+background:
+radial-gradient(circle at top left,#ff6ba520,transparent 30%),
+radial-gradient(circle at bottom right,#8b5cf620,transparent 30%),
+linear-gradient(135deg,#070b17,#111827);
+
+color:white;
+
+height:100vh;
+
+padding-left:env(safe-area-inset-left);
+padding-right:env(safe-area-inset-right);
+
+}
+
+/* ======================
+   STARS
+====================== */
+
+.stars{
+
+position:fixed;
+inset:0;
+
+z-index:1;
+
+overflow:hidden;
+
+}
+
+.star{
+
+position:absolute;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle infinite;
+
+}
+
+@keyframes twinkle{
+
+0%{
+opacity:.2;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+opacity:.2;
+}
+
+}
+
+/* ======================
+   SAKURA
+====================== */
+
+.sakura{
+
+position:fixed;
+
+top:-50px;
+
+z-index:2;
+
+pointer-events:none;
+
+animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:
+translateY(-50px)
+rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translateY(110vh)
+rotate(360deg);
+
+opacity:.2;
+
+}
+
+}
+
+/* ======================
+   CONTENT
+====================== */
+
+.wrapper{
+
+position:relative;
+
+z-index:10;
+
+width:min(92%,900px);
+
+height:100vh;
+
+margin:auto;
+
+display:flex;
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+}
+
+h1{
+
+font-size:
+clamp(
+2.7rem,
+8vw,
+5rem
+);
+
+line-height:1.2;
+
+margin-bottom:20px;
+
+background:
+linear-gradient(
+90deg,
+#ff8fb8,
+#ffffff,
+#c4b5fd
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.typing{
+
+font-size:
+clamp(
+1rem,
+3vw,
+1.3rem
+);
+
+line-height:2;
+
+min-height:180px;
+
+max-width:750px;
+
+margin-bottom:35px;
+
+}
+
+.btn{
+
+display:inline-flex;
+
+align-items:center;
+justify-content:center;
+
+min-height:56px;
+
+padding:16px 34px;
+
+border:none;
+
+border-radius:999px;
+
+background:
+linear-gradient(
+135deg,
+#ff4d8d,
+#8b5cf6
+);
+
+text-decoration:none;
+
+color:white;
+
+font-weight:600;
+
+font-size:1rem;
+
+transition:.3s;
+
+animation:glow 2s infinite;
+
+}
+
+.btn:hover{
+
+transform:
+translateY(-3px)
+scale(1.04);
+
+}
+
+@keyframes glow{
+
+0%{
+
+box-shadow:
+0 0 10px rgba(255,77,141,.4);
+
+}
+
+50%{
+
+box-shadow:
+0 0 35px rgba(255,77,141,.9);
+
+}
+
+100%{
+
+box-shadow:
+0 0 10px rgba(255,77,141,.4);
+
+}
+
+}
+
+.scroll-indicator{
+
+position:absolute;
+
+bottom:25px;
+
+font-size:.9rem;
+
+opacity:.7;
+
+animation:updown 2s infinite;
+
+}
+
+@keyframes updown{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div
+class="stars"
+id="stars">
+</div>
+
+<div class="wrapper">
+
+<h1 id="title"></h1>
+
+<div
+class="typing"
+id="typing">
+</div>
+
+<a
+href="gate.html"
+class="btn">
+
+Mulai Perjalanan ❤️
+
+</a>
+
+<div
+class="scroll-indicator">
+
+✨ Sebuah kejutan menunggumu ✨
+
+</div>
+
+</div>
+
+<script>
+
+/* STARS */
+
+const stars =
+document.getElementById("stars");
+
+const totalStars =
+window.innerWidth < 768
+? 120
+: 220;
+
+for(let i=0;i<totalStars;i++){
+
+const star =
+document.createElement("div");
+
+star.classList.add("star");
+
+const size =
+Math.random()*3+1;
+
+star.style.width =
+size+"px";
+
+star.style.height =
+size+"px";
+
+star.style.left =
+Math.random()*100+"%";
+
+star.style.top =
+Math.random()*100+"%";
+
+star.style.animationDuration =
+(Math.random()*4+2)+"s";
+
+stars.appendChild(star);
+
+}
+
+/* SAKURA */
+
+function createFlower(){
+
+const flower =
+document.createElement("div");
+
+flower.className =
+"sakura";
+
+flower.innerHTML="🌸";
+
+flower.style.left =
+Math.random()*100+"vw";
+
+flower.style.fontSize =
+(Math.random()*15+18)+"px";
+
+flower.style.animationDuration =
+(Math.random()*5+6)+"s";
+
+document.body.appendChild(
+flower
+);
+
+setTimeout(()=>{
+
+flower.remove();
+
+},12000);
+
+}
+
+const mobile =
+window.innerWidth < 768;
+
+setInterval(
+createFlower,
+mobile ? 650 : 250
+);
+
+/* TITLE */
+
+const titleText =
+"Untuk Sayang ❤️";
+
+let titleIndex=0;
+
+function typeTitle(){
+
+if(titleIndex<titleText.length){
+
+document
+.getElementById("title")
+.innerHTML +=
+titleText.charAt(titleIndex);
+
+titleIndex++;
+
+setTimeout(
+typeTitle,
+120
+);
+
+}
+
+}
+
+typeTitle();
+
+/* MESSAGE */
+
+const message =
+
+`Hai Sayang...
+
+Ada sesuatu yang sudah aku siapkan.
+
+Mungkin ini hanya sebuah website sederhana.
+
+Tapi di dalamnya ada sedikit cerita,
+sedikit kenangan,
+dan sedikit kejutan yang dibuat khusus untukmu.
+
+Jadi sebelum hari spesial ini berakhir...
+
+Aku ingin mengajakmu memasuki dunia kecil yang aku buat dengan penuh rasa sayang ❤️`;
+
+let msgIndex = 0;
+
+function typeMessage(){
+
+if(msgIndex < message.length){
+
+document
+.getElementById("typing")
+.innerHTML +=
+message.charAt(msgIndex);
+
+msgIndex++;
+
+setTimeout(
+typeMessage,
+30
+);
+
+}
+
+}
+
+setTimeout(
+typeMessage,
+1500
+);
+
+</script>
+
+</body>
+
+</html>

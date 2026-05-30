@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>50 Alasan ❤️</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at top left,#ff6ba520,transparent 30%),
+radial-gradient(circle at bottom right,#8b5cf620,transparent 30%),
+linear-gradient(135deg,#070b17,#111827);
+
+color:white;
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+padding-left:env(safe-area-inset-left);
+padding-right:env(safe-area-inset-right);
+
+}
+
+/* STARS */
+
+.stars{
+position:fixed;
+inset:0;
+z-index:1;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+}
+
+/* FLOATING ITEMS */
+
+.float{
+position:fixed;
+pointer-events:none;
+z-index:2;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(100px) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* CONTENT */
+
+.wrapper{
+
+position:relative;
+z-index:10;
+
+width:min(92%,1000px);
+
+margin:auto;
+
+padding:40px 0;
+
+min-height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+}
+
+h1{
+
+font-size:
+clamp(
+2.5rem,
+8vw,
+5rem
+);
+
+margin-bottom:20px;
+
+background:
+linear-gradient(
+90deg,
+#ff8fb8,
+#ffffff,
+#c4b5fd
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.typing{
+
+font-size:
+clamp(
+1rem,
+3vw,
+1.2rem
+);
+
+line-height:2;
+
+max-width:750px;
+
+min-height:110px;
+
+margin-bottom:35px;
+
+}
+
+/* REASON CARD */
+
+.reason-card{
+
+width:100%;
+
+max-width:700px;
+
+padding:35px;
+
+border-radius:30px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+box-shadow:
+0 0 30px rgba(255,255,255,.08);
+
+margin-bottom:25px;
+
+transition:.4s;
+
+}
+
+.reason-text{
+
+font-size:
+clamp(
+1.2rem,
+4vw,
+1.7rem
+);
+
+line-height:1.8;
+
+min-height:120px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+}
+
+.counter{
+
+opacity:.8;
+
+margin-bottom:25px;
+
+}
+
+/* NAVIGATION */
+
+.nav{
+
+display:flex;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+margin-bottom:25px;
+
+}
+
+.btn{
+
+display:inline-flex;
+
+align-items:center;
+justify-content:center;
+
+min-height:56px;
+
+padding:16px 30px;
+
+border:none;
+
+border-radius:999px;
+
+background:
+linear-gradient(
+135deg,
+#ff4d8d,
+#8b5cf6
+);
+
+color:white;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+animation:glow 2s infinite;
+
+}
+
+.btn:hover{
+
+transform:
+translateY(-3px)
+scale(1.03);
+
+}
+
+@keyframes glow{
+
+0%{
+box-shadow:0 0 10px rgba(255,77,141,.4);
+}
+
+50%{
+box-shadow:0 0 35px rgba(255,77,141,.9);
+}
+
+100%{
+box-shadow:0 0 10px rgba(255,77,141,.4);
+}
+
+}
+
+.next-page{
+
+text-decoration:none;
+
+opacity:0;
+
+pointer-events:none;
+
+}
+
+.next-page.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+.fade{
+
+animation:fade .4s;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="wrapper">
+
+<h1 id="title"></h1>
+
+<div
+class="typing"
+id="typing">
+</div>
+
+<div
+class="reason-card">
+
+<div
+class="reason-text fade"
+id="reasonText">
+</div>
+
+</div>
+
+<div
+class="counter"
+id="counter">
+1 / 50
+</div>
+
+<div class="nav">
+
+<button
+class="btn"
+onclick="prevReason()">
+
+⬅ Sebelumnya
+
+</button>
+
+<button
+class="btn"
+onclick="nextReason()">
+
+Berikutnya ➡
+
+</button>
+
+</div>
+
+<a
+href="letter.html"
+class="btn next-page"
+id="nextPage">
+
+Baca Surat Untukmu 💌
+
+</a>
+
+</div>
+
+<script>
+
+/* STARS */
+
+const stars=document.getElementById("stars");
+
+const totalStars=
+window.innerWidth<768
+?120
+:220;
+
+for(let i=0;i<totalStars;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("star");
+
+const size=Math.random()*3+1;
+
+star.style.width=size+"px";
+star.style.height=size+"px";
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDuration=
+(Math.random()*4+2)+"s";
+
+stars.appendChild(star);
+
+}
+
+/* FLOATING ITEMS */
+
+function createFloating(){
+
+const item=document.createElement("div");
+
+item.className="float";
+
+const elements=[
+"❤️",
+"✨",
+"💖"
+];
+
+item.innerHTML=
+elements[
+Math.floor(
+Math.random()*elements.length
+)
+];
+
+item.style.left=
+Math.random()*100+"vw";
+
+item.style.bottom="-100px";
+
+item.style.fontSize=
+(Math.random()*16+18)+"px";
+
+item.style.animationDuration=
+(Math.random()*5+7)+"s";
+
+document.body.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},12000);
+
+}
+
+setInterval(
+createFloating,
+window.innerWidth<768
+?900
+:450
+);
+
+/* TITLE */
+
+const titleText=
+"50 Alasan ❤️";
+
+let titleIndex=0;
+
+function typeTitle(){
+
+if(titleIndex<titleText.length){
+
+document
+.getElementById("title")
+.innerHTML+=
+titleText.charAt(titleIndex);
+
+titleIndex++;
+
+setTimeout(
+typeTitle,
+100
+);
+
+}
+
+}
+
+typeTitle();
+
+/* INTRO */
+
+const intro=
+
+`Kalau ada yang bertanya kenapa aku begitu menyayangimu...
+
+Mungkin aku tidak akan bisa menjawabnya dalam satu kalimat.
+
+Tapi aku bisa mencoba menjawabnya dengan 50 alasan berikut ❤️`;
+
+let introIndex=0;
+
+function typeIntro(){
+
+if(introIndex<intro.length){
+
+document
+.getElementById("typing")
+.innerHTML+=
+intro.charAt(introIndex);
+
+introIndex++;
+
+setTimeout(
+typeIntro,
+25
+);
+
+}
+
+}
+
+setTimeout(
+typeIntro,
+1200
+);
+
+/* REASONS */
+
+const reasons=[
+
+"Karena senyummu selalu berhasil memperbaiki hariku.",
+"Karena kamu selalu membuat hari biasa terasa spesial.",
+"Karena aku nyaman menjadi diriku sendiri saat bersamamu.",
+"Karena kamu selalu punya cara membuatku tertawa.",
+"Karena perhatian kecilmu berarti besar bagiku.",
+"Karena kamu selalu mendukungku.",
+"Karena kamu membuatku merasa dihargai.",
+"Karena kamu selalu berusaha memahami aku.",
+"Karena kamu hadir di saat yang tepat.",
+"Karena kamu cantik luar dan dalam.",
+
+"Karena suaramu menenangkan.",
+"Karena tatapanmu membuatku gugup.",
+"Karena kamu selalu berusaha meskipun lelah.",
+"Karena kamu kuat.",
+"Karena kamu baik hati.",
+"Karena kamu lucu tanpa sadar.",
+"Karena kamu membuat kenangan indah.",
+"Karena kamu membuatku ingin menjadi lebih baik.",
+"Karena kamu membuatku merasa beruntung.",
+"Karena kamu membuatku tersenyum hanya dengan muncul.",
+
+"Karena kamu selalu punya cerita menarik.",
+"Karena kamu unik.",
+"Karena kamu tidak pernah benar-benar menyerah.",
+"Karena kamu membuat hari-hariku berwarna.",
+"Karena kamu selalu ada di pikiranku.",
+"Karena kamu menginspirasiku.",
+"Karena kamu membuatku merasa dicintai.",
+"Karena kamu selalu spesial bagiku.",
+"Karena kamu apa adanya.",
+"Karena kamu selalu berusaha membahagiakan orang lain.",
+
+"Karena tawamu candu.",
+"Karena kamu punya hati yang besar.",
+"Karena kamu bisa membuatku tenang.",
+"Karena kamu selalu menarik untuk diajak bicara.",
+"Karena kamu selalu punya tempat di hatiku.",
+"Karena kamu adalah kamu.",
+"Karena kamu selalu membuatku rindu.",
+"Karena kamu membuatku percaya pada kebahagiaan.",
+"Karena kamu membuat dunia terasa lebih baik.",
+"Karena kamu mengajarkanku banyak hal.",
+
+"Karena kamu selalu berarti bagiku.",
+"Karena kamu membuatku merasa istimewa.",
+"Karena kamu adalah bagian penting dalam hidupku.",
+"Karena kamu membuatku merasa lengkap.",
+"Karena kamu membuatku bersyukur.",
+"Karena kamu adalah rumah.",
+"Karena kamu adalah alasan banyak senyumku.",
+"Karena kamu adalah cerita favoritku.",
+"Karena kamu adalah orang yang sangat aku sayangi.",
+"Karena dari semua alasan yang ada, aku tetap memilih kamu ❤️"
+
+];
+
+let current=0;
+
+const reasonText=
+document.getElementById("reasonText");
+
+const counter=
+document.getElementById("counter");
+
+function updateReason(){
+
+reasonText.classList.remove("fade");
+
+void reasonText.offsetWidth;
+
+reasonText.classList.add("fade");
+
+reasonText.innerHTML=
+reasons[current];
+
+counter.innerHTML=
+(current+1)+" / "+reasons.length;
+
+if(current===49){
+
+document
+.getElementById("nextPage")
+.classList.add("show");
+
+}
+
+}
+
+function nextReason(){
+
+if(current<49){
+
+current++;
+
+updateReason();
+
+}
+
+}
+
+function prevReason(){
+
+if(current>0){
+
+current--;
+
+updateReason();
+
+}
+
+}
+
+updateReason();
+
+</script>
+
+</body>
+
+</html>
